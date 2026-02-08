@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.json">
+  <title>SnapExpenses</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- top bar -->
+    <header class="topbar">
+      <h1>SnapExpenses</h1>
+      <div class="summary-bar" id="summaryBar">₹0</div>
+    </header>
+
+    <!-- tabs -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="home">Home</button>
+      <button class="tab" data-tab="add">Add</button>
+      <button class="tab" data-tab="scan">Scan</button>
+      <button class="tab" data-tab="charts">Charts</button>
+    </nav>
+
+    <!-- HOME -->
+    <section class="page active" id="page-home">
+      <div class="stats-row" id="statsRow">
+        <div class="stat-card">
+          <span class="stat-val" id="statTotal">₹0</span>
+          <span class="stat-label">Total Spent</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-val" id="statCount">0</span>
+          <span class="stat-label">Expenses</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-val" id="statAvg">₹0</span>
+          <span class="stat-label">Average</span>
+        </div>
+      </div>
+      <h2 class="section-title">Recent Expenses</h2>
+      <div id="expenseList" class="expense-list"></div>
+      <p class="empty-msg" id="emptyMsg">No expenses yet. Add one!</p>
+    </section>
+
+    <!-- ADD MANUAL -->
+    <section class="page" id="page-add">
+      <h2 class="section-title">Add Expense</h2>
+      <form id="addForm" class="form-card">
+        <div class="field">
+          <label>Amount (₹)</label>
+          <input type="number" id="addAmount" placeholder="500" required>
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <div class="tag-picker" id="addTags">
+            <button type="button" class="tag" data-val="food">food</button>
+            <button type="button" class="tag" data-val="electricity">electricity</button>
+            <button type="button" class="tag" data-val="fuel">fuel</button>
+            <button type="button" class="tag" data-val="rent">rent</button>
+            <button type="button" class="tag" data-val="shopping">shopping</button>
+            <button type="button" class="tag" data-val="entertainment">entertainment</button>
+            <button type="button" class="tag" data-val="transport">transport</button>
+            <button type="button" class="tag" data-val="medical">medical</button>
+            <button type="button" class="tag" data-val="other">other</button>
+          </div>
+          <input type="hidden" id="addCategory" required>
+        </div>
+        <div class="field">
+          <label>Merchant</label>
+          <input type="text" id="addMerchant" placeholder="Swiggy, Amazon, etc.">
+        </div>
+        <div class="field">
+          <label>Notes</label>
+          <input type="text" id="addNotes" placeholder="Optional note">
+        </div>
+        <button type="submit" class="btn-primary">Add Expense</button>
+      </form>
+    </section>
+
+    <!-- SCAN OCR -->
+    <section class="page" id="page-scan">
+      <h2 class="section-title">Scan Receipt</h2>
+      <form id="scanForm" class="form-card">
+        <div class="field">
+          <label>Paste OCR text from screenshot</label>
+          <textarea id="scanText" rows="6" placeholder="Payment Successful&#10;Amount: ₹2,340&#10;To: MSEDCL&#10;Ref: TXN123456789" required></textarea>
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <div class="tag-picker" id="scanTags">
+            <button type="button" class="tag" data-val="food">food</button>
+            <button type="button" class="tag" data-val="electricity">electricity</button>
+            <button type="button" class="tag" data-val="fuel">fuel</button>
+            <button type="button" class="tag" data-val="rent">rent</button>
+            <button type="button" class="tag" data-val="shopping">shopping</button>
+            <button type="button" class="tag" data-val="entertainment">entertainment</button>
+            <button type="button" class="tag" data-val="transport">transport</button>
+            <button type="button" class="tag" data-val="medical">medical</button>
+            <button type="button" class="tag" data-val="other">other</button>
+          </div>
+          <input type="hidden" id="scanCategory" required>
+        </div>
+        <button type="submit" class="btn-primary" id="scanBtn">Process with AI</button>
+      </form>
+      <div id="scanResult" class="result-card hidden"></div>
+    </section>
+
+    <!-- CHARTS -->
+    <section class="page" id="page-charts">
+      <h2 class="section-title">Spending Charts</h2>
+      <div class="chart-container">
+        <h3>By Category</h3>
+        <svg id="pieChart" viewBox="0 0 400 300"></svg>
+        <div id="pieLegend" class="chart-legend"></div>
+      </div>
+      <div class="chart-container">
+        <h3>Monthly Spending</h3>
+        <svg id="barChart" viewBox="0 0 400 250"></svg>
+      </div>
+      <div class="chart-container">
+        <h3>Category Over Time</h3>
+        <svg id="lineChart" viewBox="0 0 400 250"></svg>
+        <div id="lineLegend" class="chart-legend"></div>
+      </div>
+    </section>
+
+    <!-- toast -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js");
+    }
+  </script>
+  <script src="/app.js"></script>
+</body>
+</html>
